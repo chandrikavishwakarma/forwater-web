@@ -1,0 +1,15 @@
+/* Intentional responsive refinements across desktop, laptop, tablet, and mobile */
+
+@media (max-width: 1023px) {
+  .atelier-btn {
+    min-width: 185px;
+    padding: 0.85rem 1.15rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .atelier-btn {
+    width: 100%;
+    min-width: unset;
+  }
+}

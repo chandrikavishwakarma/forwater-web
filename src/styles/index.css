@@ -1,0 +1,122 @@
+@import "tailwindcss";
+@import "./animations.css";
+@import "./responsive.css";
+
+@layer base {
+  :root {
+    --color-bg-primary: #F6F5F0;
+    --color-bg-secondary: #EFEEE8;
+    --color-bg-neutral: #E5E3DC;
+    --color-ink-primary: #050B1B;
+    --color-ink-muted: #77766F;
+    --color-white: #FFFFFF;
+    --color-border: #D8D5CC;
+    --color-border-subtle: rgba(5, 11, 27, 0.12);
+    --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --font-sans: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-bg-primary);
+    color: var(--color-ink-primary);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-bg-primary);
+    color: var(--color-ink-primary);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-editorial {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.015em;
+  }
+}
+
+.atelier-container {
+  width: 100%;
+  max-width: 1520px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(1.25rem, 4vw, 4.5rem);
+  padding-right: clamp(1.25rem, 4vw, 4.5rem);
+}
+
+.atelier-link-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.atelier-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.atelier-link-underline:hover::after,
+.atelier-link-underline.is-active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Restrained editorial button */
+.atelier-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-width: 210px;
+  padding: 0.95rem 1.35rem;
+  border: 1px solid rgba(5, 11, 27, 0.25);
+  background-color: transparent;
+  color: #050B1B;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+  cursor: pointer;
+}
+
+.atelier-btn:hover {
+  background-color: #050B1B;
+  color: #F6F5F0;
+  border-color: #050B1B;
+}
+
+.atelier-btn-light {
+  border-color: rgba(246, 245, 240, 0.45);
+  color: #F6F5F0;
+}
+
+.atelier-btn-light:hover {
+  background-color: #F6F5F0;
+  color: #050B1B;
+  border-color: #F6F5F0;
+}
+
+/* Hide scrollbars cleanly where horizontal scrolling is used */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
